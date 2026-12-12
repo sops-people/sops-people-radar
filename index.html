@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sops.people · The People &amp; HR radar in Barcelona</title>
+<meta name="description" content="An informal, bilingual community for People & HR professionals in Barcelona. Weekly events radar, in-person meetups, open to partners and sponsors.">
+<meta property="og:title" content="sops.people · The People & HR radar in Barcelona">
+<meta property="og:description" content="Join the community, partner with us, or get the weekly list on Luma.">
+<meta property="og:type" content="website">
+<!-- Optional: upload your 1200x627 card next to this file and set its full URL here
+<meta property="og:image" content="https://YOUR-USER.github.io/YOUR-REPO/featured-card.png"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap">
+<style>
+:root{--ink:#080808;--paper:#FCFCFC;--mint:#CCFEDE;--glass:rgba(252,252,252,.10);--line:rgba(252,252,252,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:Poppins,"Helvetica Neue",system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;overflow:hidden;background:
+ radial-gradient(1200px 700px at 78% 45%,rgba(204,254,222,.07),transparent 60%),
+ radial-gradient(900px 600px at 10% 100%,rgba(252,252,252,.05),transparent 60%),var(--ink)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.slide{position:absolute;inset:0;padding:80px 96px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .6s ease}
+/* entrance animation */
+.slide .in{opacity:0;transform:translateY(28px)}
+.slide.active .in{animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.pill{display:inline-block;border:2px solid rgba(252,252,252,.6);border-radius:999px;padding:6px 20px;font-size:20px;font-weight:600;letter-spacing:.05em}
+h1{margin:0;font-size:116px;line-height:.9;font-weight:700;letter-spacing:-.045em}
+h2{margin:0;font-size:104px;line-height:.92;font-weight:700;letter-spacing:-.045em}
+.light{font-weight:300}
+.mint{color:var(--mint)}
+/* slide 1 */
+.s1-left{position:absolute;left:96px;top:96px;width:860px;display:flex;flex-direction:column;gap:28px}
+.tag{font-size:25px;line-height:1.45;font-weight:300}
+.tag b{font-weight:600}
+.radar{position:absolute;right:90px;top:150px;width:540px;height:540px;border-radius:50%}
+.ring{position:absolute;border:2px solid var(--line);border-radius:50%;inset:var(--i)}
+.ring.pulse{border-color:var(--mint);opacity:0;animation:pulse 4s ease-out infinite}
+.ring.pulse.b{animation-delay:2s}
+@keyframes pulse{0%{inset:50%;opacity:.8}100%{inset:0;opacity:0}}
+.axis{position:absolute;background:var(--line)}
+.axis.h{left:0;right:0;top:50%;height:1px}.axis.v{top:0;bottom:0;left:50%;width:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(204,254,222,.42),rgba(204,254,222,0) 70deg,transparent 360deg);animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(204,254,222,.6);animation:blip 5s ease-out infinite;animation-delay:var(--t)}
+@keyframes blip{0%,100%{box-shadow:0 0 0 0 rgba(204,254,222,0);transform:scale(.7);opacity:.5}6%{box-shadow:0 0 0 18px rgba(204,254,222,0);transform:scale(1.3);opacity:1}30%{transform:scale(1);opacity:.9}}
+.label{position:absolute;font-size:20px;font-weight:600;letter-spacing:.03em;white-space:nowrap;background:rgba(8,8,8,.7);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.center{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--paper)}
+.foot{position:absolute;left:96px;right:96px;bottom:56px;border-top:3px solid var(--paper);padding-top:20px;display:flex;justify-content:space-between;font-size:22px;font-weight:600;letter-spacing:.04em}
+/* slide 2 */
+.s2-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.cards{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{position:relative;background:var(--glass);border:2px solid var(--line);border-radius:36px;padding:40px 36px 36px;display:flex;flex-direction:column;gap:16px;min-height:420px;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.card:hover,.card:focus-visible{transform:translateY(-8px);border-color:var(--mint);background:rgba(204,254,222,.08);outline:none}
+.card svg{width:56px;height:56px;stroke:var(--mint)}
+.card h3{margin:6px 0 0;font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.card p{margin:0;font-size:21px;line-height:1.45}
+.card p.es{font-weight:400}.card p.en{font-weight:300;opacity:.9}
+.cta{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:700;color:var(--mint)}
+.cta svg{width:26px;height:26px;transition:transform .3s ease}
+.card:hover .cta svg{transform:translateX(6px)}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+.nav button{font:inherit;cursor:pointer;background:rgba(8,8,8,.75);color:var(--paper);border:2px solid var(--paper);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.nav button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:10px}
+.dots button{width:14px;height:14px;padding:0;border-width:2px}
+.dots button[aria-current="true"]{background:var(--mint);border-color:var(--mint)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide .in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="viewport">
+<main class="stage" id="stage" aria-roledescription="presentation">
+<div class="grain" aria-hidden="true"></div>
+
+<section class="slide active" aria-label="Slide 1 of 2" lang="en">
+  <div class="s1-left">
+    <span class="pill in" style="--d:.05;align-self:flex-start">@sops.people · BARCELONA · ES / EN</span>
+    <h1 class="in" style="--d:.15">THE PEOPLE<br>&amp; HR RADAR</h1>
+    <div class="tag in" style="--d:.35"><b lang="es">Una comunidad informal de People &amp; HR en Barcelona.</b><br>An informal community for People &amp; HR in Barcelona.</div>
+    <div class="tag in" style="--d:.5">Every week: what's on, who to meet and where to go. No sales pitches, just real conversations.</div>
+  </div>
+  <div class="radar in" style="--d:.25" aria-hidden="true">
+    <div class="ring" style="--i:0"></div><div class="ring" style="--i:16.5%"></div><div class="ring" style="--i:33%"></div>
+    <div class="ring pulse"></div><div class="ring pulse b"></div>
+    <div class="axis h"></div><div class="axis v"></div>
+    <div class="sweep"></div>
+    <div class="dot" style="left:72%;top:22%;--t:.55s"></div><div class="label" style="left:76%;top:13%">meetups</div>
+    <div class="dot" style="left:80%;top:68%;--t:1.6s"></div><div class="label" style="left:72%;top:74%">webinars</div>
+    <div class="dot" style="left:28%;top:76%;--t:2.9s"></div><div class="label" style="left:6%;top:82%">people</div>
+    <div class="dot" style="left:24%;top:30%;--t:4.2s"></div><div class="label" style="left:2%;top:20%">partners</div>
+    <div class="center"></div>
+  </div>
+  <div class="foot in" style="--d:.65"><span>STRATEGIC OPS PEOPLE</span><span>sops-people.com</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 2 of 2" lang="en">
+  <div class="s2-head">
+    <h2 class="in" style="--d:.05"><span class="light">our radar</span><br>is open</h2>
+    <div class="tag in" style="--d:.2;max-width:560px;text-align:right">Three ways to be part of it.<br><span lang="es">Tres formas de sumarte.</span></div>
+  </div>
+  <div class="cards">
+    <a class="card in" style="--d:.3" href="https://sops-people.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg>
+      <h3>Join the community</h3>
+      <p class="es" lang="es">Eventos presenciales por toda Barcelona.</p>
+      <p class="en">In-person events across Barcelona, for People &amp; HR professionals at every level.</p>
+      <span class="cta">sops-people.com <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card in" style="--d:.45" href="https://sops-people.com/contact" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-5"/><path d="M3 12l4-4 3 1 3-3 4 1 4 4-9 9z"/></svg>
+      <h3>Partner with us</h3>
+      <p class="es" lang="es">Abiertos a partners, sponsors y espacios.</p>
+      <p class="en">Brands, venues and sponsors: let's build events together with this community.</p>
+      <span class="cta">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card in" style="--d:.6" href="https://luma.com/sops.people" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <h3>Get the weekly list</h3>
+      <p class="es" lang="es">La newsletter semanal en Luma.</p>
+      <p class="en">Subscribe on Luma. One email a week with the People &amp; HR events worth your time.</p>
+      <span class="cta">luma.com/sops.people <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+  <div class="foot in" style="--d:.75"><span>BARCELONA · ES / EN</span><span>@sops.people</span></div>
+</section>
+</main>
+</div>
+
+<nav class="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots');
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  var cur=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1600,(window.innerHeight-70)/900);
+    stage.style.transform='scale('+Math.max(s,0.1)+')';
+  }
+  slides.forEach(function(_,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Go to slide '+(i+1));
+    b.onclick=function(){go(i)};
+    dots.appendChild(b);
+  });
+  function go(i){
+    if(i<0||i>=slides.length)return;
+    slides[cur].classList.remove('active');
+    cur=i;
+    var s=slides[cur];
+    // restart entrance animations
+    s.querySelectorAll('.in').forEach(function(el){el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+    s.classList.add('active');
+    slides.forEach(function(sl,j){sl.setAttribute('aria-hidden',j!==cur);sl.inert=(j!==cur);});
+    [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===cur)});
+    prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  prev.onclick=function(){go(cur-1)};
+  next.onclick=function(){go(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null});
+  window.addEventListener('resize',fit);
+  fit();
+  var start=parseInt((location.hash||'#1').slice(1),10)-1;
+  go(isNaN(start)?0:Math.min(Math.max(start,0),slides.length-1));
+})();
+</script>
+</body>
+</html>
